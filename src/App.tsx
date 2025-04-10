@@ -11,6 +11,8 @@ import AdvicePage from "./pages/AdvicePage";
 import AuthPage from "./pages/AuthPage";
 import PharmacyPage from "./pages/PharmacyPage";
 import PharmashopPage from "./pages/PharmashopPage";
+import PharmacySearchPage from "./pages/PharmacySearchPage";
+import PharmashopSearchPage from "./pages/PharmashopSearchPage";
 
 // Create a new QueryClient instance with proper configuration
 const queryClient = new QueryClient({
@@ -35,10 +37,10 @@ const App = () => (
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/pharmacy" element={<PharmacyPage />} />
             <Route path="/pharmacy/category/:id" element={<PharmacyPage />} />
-            <Route path="/pharmacy/search" element={<PharmacyPage />} />
+            <Route path="/pharmacy/search" element={<PharmacySearchPage />} />
             <Route path="/pharmashop" element={<PharmashopPage />} />
             <Route path="/pharmashop/category/:id" element={<PharmashopPage />} />
-            <Route path="/pharmashop/search" element={<PharmashopPage />} />
+            <Route path="/pharmashop/search" element={<PharmashopSearchPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
