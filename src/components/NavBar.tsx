@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { 
   NavigationMenu, 
@@ -12,6 +11,7 @@ import { cn } from "@/lib/utils";
 import React, { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { User } from "@supabase/supabase-js";
+import { Home } from "lucide-react";
 
 const NavBar: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -42,8 +42,16 @@ const NavBar: React.FC = () => {
   return (
     <div className="w-full bg-white shadow-sm">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-        <Link to="/" className="text-2xl font-bold text-primary">
-          Pharmacie des Forestiers
+        <Link 
+          to="/" 
+          className="flex items-center gap-2 text-primary hover:opacity-80 transition-opacity"
+          aria-label="Accueil"
+        >
+          <img 
+            src="https://scontent.flbv4-1.fna.fbcdn.net/v/t39.30808-6/333989805_933322024336452_1558849569655182083_n.png?_nc_cat=104&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=GtCiCUwPMIkQ7kNvwGo-GTL&_nc_oc=Admkz39GHP2bRhVM9WTO_v20ZDEH1LZynDMb1ue2Sno-GcQZFa_UzKIUsIzOKLcZ4yQ&_nc_zt=23&_nc_ht=scontent.flbv4-1.fna&_nc_gid=v36Lvucx4ReHqpGQAskHgw&oh=00_AfGn-5nnXYb1rTeKYFy3IzP978a7trVduzw6J50-otzpUQ&oe=67FDE507" 
+            alt="Logo Pharmacie des Forestiers" 
+            className="h-10 w-10 object-contain rounded-full"
+          />
         </Link>
         
         <NavigationMenu>
