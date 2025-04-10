@@ -4,7 +4,7 @@ import App from './App.tsx'
 import './index.css'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
-// Créer une instance de QueryClient
+// Create a query client with some default options
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
