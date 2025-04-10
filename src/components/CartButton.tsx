@@ -9,7 +9,11 @@ const CartButton = () => {
   const { totalItems } = useCart();
 
   return (
-    <Button asChild variant="ghost" className="relative">
+    <Button 
+      asChild 
+      variant={totalItems > 0 ? "default" : "ghost"} 
+      className="relative"
+    >
       <Link to="/cart">
         <ShoppingCart className="h-5 w-5" />
         {totalItems > 0 && (
@@ -20,6 +24,11 @@ const CartButton = () => {
           >
             {totalItems}
           </motion.span>
+        )}
+        {totalItems > 0 && (
+          <span className="ml-2 hidden sm:inline">
+            Panier ({totalItems})
+          </span>
         )}
       </Link>
     </Button>

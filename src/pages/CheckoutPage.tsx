@@ -51,32 +51,33 @@ const CheckoutPage = () => {
     },
   });
 
+  // Rediriger vers la page du panier si le panier est vide et que l'utilisateur n'est pas à l'étape de confirmation
   if (items.length === 0 && paymentStep !== "confirmation") {
     navigate("/cart");
     return null;
   }
 
   const onSubmitDetails = (values: CheckoutFormValues) => {
-    // Save form data and move to payment step
+    // Passer directement à l'étape de paiement
     setPaymentStep("payment");
   };
 
   const handlePayment = async () => {
     setIsSubmitting(true);
     
-    // Simulate payment processing
+    // Simuler le traitement du paiement
     try {
-      // This would be replaced with actual payment processing logic
+      // Ceci serait remplacé par une logique réelle de traitement des paiements
       await new Promise(resolve => setTimeout(resolve, 1500));
       
-      // Generate random order number
+      // Générer un numéro de commande aléatoire
       const randomOrderNum = `CMD-${Math.floor(Math.random() * 10000).toString().padStart(4, '0')}`;
       setOrderNumber(randomOrderNum);
       
-      // Clear the cart after successful order
+      // Vider le panier après une commande réussie
       clearCart();
       
-      // Show success message and move to confirmation step
+      // Afficher un message de succès et passer à l'étape de confirmation
       toast.success("Paiement effectué avec succès!");
       setPaymentStep("confirmation");
     } catch (error) {

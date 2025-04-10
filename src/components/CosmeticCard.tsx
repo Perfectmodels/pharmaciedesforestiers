@@ -6,6 +6,7 @@ import { Sparkles, ShoppingCart } from "lucide-react";
 import { motion } from "framer-motion";
 import { Cosmetic } from "@/types/supabase";
 import { useCart } from "@/contexts/CartContext";
+import { toast } from "sonner";
 
 interface CosmeticCardProps {
   cosmetic: Cosmetic;
@@ -23,6 +24,7 @@ const CosmeticCard: React.FC<CosmeticCardProps> = ({ cosmetic, index }) => {
       image_url: cosmetic.image_url,
       type: "cosmetic"
     });
+    toast.success(`${cosmetic.name} ajouté au panier`);
   };
 
   return (
@@ -31,7 +33,7 @@ const CosmeticCard: React.FC<CosmeticCardProps> = ({ cosmetic, index }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
     >
-      <Card className="overflow-hidden h-full hover:shadow-lg transition-shadow">
+      <Card className="overflow-hidden h-full hover:shadow-lg transition-shadow relative">
         <div className="h-48 overflow-hidden bg-amber-50 flex items-center justify-center">
           {cosmetic.image_url ? (
             <img 
@@ -56,7 +58,7 @@ const CosmeticCard: React.FC<CosmeticCardProps> = ({ cosmetic, index }) => {
           <span className="font-semibold text-amber-700">{cosmetic.price.toLocaleString()} FCFA</span>
           <Button className="bg-amber-500 hover:bg-amber-600" onClick={handleAddToCart}>
             <ShoppingCart className="h-4 w-4 mr-2" />
-            Ajouter
+            Ajouter au panier
           </Button>
         </CardFooter>
       </Card>
