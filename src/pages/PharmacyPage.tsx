@@ -1,15 +1,17 @@
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Layout from "@/components/Layout";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Pill, Search } from "lucide-react";
+import { Pill, Search, Video, Clock } from "lucide-react";
 import { MedicationCategory } from "@/types/supabase";
 import { motion } from "framer-motion";
 
 const PharmacyPage = () => {
+  const [showVideo, setShowVideo] = useState(false);
+  
   const { data: categories, isLoading } = useQuery({
     queryKey: ['medication-categories'],
     queryFn: async () => {
@@ -22,6 +24,19 @@ const PharmacyPage = () => {
       return data as MedicationCategory[];
     }
   });
+
+  // Images d'arrière-plan spécifiques pour chaque catégorie
+  const getCategoryBackground = (categoryName: string) => {
+    const backgrounds: Record<string, string> = {
+      "Antibiotiques": "https://images.unsplash.com/photo-1628921919890-ea3f0e279f66?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+      "Anti-douleurs": "https://images.unsplash.com/photo-1579165466741-7f35e4755183?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+      "Vitamines": "https://images.unsplash.com/photo-1584362917165-526a968579e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+      "Soins de la peau": "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+      "Médicaments sans ordonnance": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+    };
+    
+    return backgrounds[categoryName] || `https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80`;
+  };
 
   return (
     <Layout>
@@ -61,7 +76,7 @@ const PharmacyPage = () => {
                 Notre équipe de pharmaciens qualifiés est à votre disposition pour vous conseiller.
               </motion.p>
               <motion.div 
-                className="mt-6"
+                className="mt-6 flex gap-4"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.9 }}
@@ -72,11 +87,44 @@ const PharmacyPage = () => {
                     Rechercher un médicament
                   </Link>
                 </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-green-600 text-green-700 hover:bg-green-50 shadow-md"
+                  onClick={() => setShowVideo(true)}
+                >
+                  <Video size={18} className="mr-2" />
+                  Voir notre service
+                </Button>
               </motion.div>
             </div>
           </motion.div>
         </div>
       </div>
+
+      {/* Video Modal */}
+      {showVideo && (
+        <div 
+          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
+          onClick={() => setShowVideo(false)}
+        >
+          <div className="relative w-full max-w-4xl aspect-video" onClick={(e) => e.stopPropagation()}>
+            <Button 
+              variant="ghost" 
+              size="icon"
+              className="absolute right-0 top-0 -mt-10 -mr-10 bg-white/10 text-white hover:bg-white/20 z-10"
+              onClick={() => setShowVideo(false)}
+            >
+              X
+            </Button>
+            <video 
+              src="https://www.facebook.com/share/v/15K743VAN9/" 
+              controls 
+              autoPlay 
+              className="w-full h-full"
+            />
+          </div>
+        </div>
+      )}
 
       <div className="container mx-auto px-4 py-16 -mt-10">
         <motion.div 
@@ -104,7 +152,7 @@ const PharmacyPage = () => {
                 >
                   <div className="h-40 overflow-hidden relative">
                     <img 
-                      src={category.image_url || `https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80`} 
+                      src={category.image_url || getCategoryBackground(category.name)} 
                       alt={category.name}
                       className="w-full h-full object-cover transition-all duration-500 hover:scale-110"
                     />
@@ -151,11 +199,11 @@ const PharmacyPage = () => {
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-300">
               <div className="flex items-center mb-3">
-                <Pill className="h-6 w-6 text-green-600 mr-2" />
-                <h3 className="text-lg font-semibold text-green-700">Conseils sanitaires</h3>
+                <Clock className="h-6 w-6 text-green-600 mr-2" />
+                <h3 className="text-lg font-semibold text-green-700">Heures d'ouverture</h3>
               </div>
               <p className="text-gray-600">
-                Nos pharmaciens sont disponibles pour vous conseiller sur l'utilisation de vos médicaments.
+                Notre pharmacie est ouverte du lundi au samedi de 8h à 20h et le dimanche de 9h à 13h.
               </p>
             </div>
           </div>
