@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -9,7 +8,7 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Pharmacie des Forestiers</h3>
             <p className="text-sm text-gray-600">
-              Votre partenaire de confiance pour tous vos besoins en santé et beauté à Libreville.
+              Une Demande, Une Solution
             </p>
           </div>
           
@@ -58,10 +57,10 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Contact</h3>
             <address className="not-italic text-sm text-gray-600">
-              <p>Galerie mbolo, Libreville</p>
-              <p>Gabon</p>
-              <p className="mt-2">Email: contact@pharmaciedesforestiers.ga</p>
-              <p>Tél: +241 XX XX XX XX</p>
+              <p>B.P. 2 Galerie Marchande Mbolo</p>
+              <p>Libreville, Gabon</p>
+              <p className="mt-2">Tél: 011 72 23 52</p>
+              <p>WhatsApp: 065 66 71 71 / 065 99 59 93</p>
             </address>
           </div>
         </div>

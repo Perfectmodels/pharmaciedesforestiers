@@ -1,4 +1,3 @@
-
 import React from "react";
 import Layout from "@/components/Layout";
 import { motion } from "framer-motion";
@@ -33,7 +32,7 @@ const ContactPage = () => {
                   <MapPin className="h-5 w-5 text-primary mt-1 mr-3" />
                   <div>
                     <h3 className="font-medium">Adresse</h3>
-                    <p className="text-gray-600">123 Avenue des Forestiers<br />Quartier Central<br />Libreville, Gabon</p>
+                    <p className="text-gray-600">B.P. 2 Galerie Marchande Mbolo<br />Libreville, Gabon</p>
                   </div>
                 </div>
                 
@@ -41,23 +40,15 @@ const ContactPage = () => {
                   <Phone className="h-5 w-5 text-primary mt-1 mr-3" />
                   <div>
                     <h3 className="font-medium">Téléphone</h3>
-                    <p className="text-gray-600">+241 12 34 56 78</p>
+                    <p className="text-gray-600">011 72 23 52</p>
                   </div>
                 </div>
                 
                 <div className="flex items-start">
-                  <Mail className="h-5 w-5 text-primary mt-1 mr-3" />
+                  <Phone className="h-5 w-5 text-primary mt-1 mr-3" />
                   <div>
-                    <h3 className="font-medium">Email</h3>
-                    <p className="text-gray-600">contact@pharmaciedesforestiers.com</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start">
-                  <Clock className="h-5 w-5 text-primary mt-1 mr-3" />
-                  <div>
-                    <h3 className="font-medium">Horaires d'ouverture</h3>
-                    <p className="text-gray-600">Lundi - Vendredi: 8h - 20h<br />Samedi: 9h - 18h<br />Dimanche: 10h - 13h</p>
+                    <h3 className="font-medium">WhatsApp</h3>
+                    <p className="text-gray-600">065 66 71 71 / 065 99 59 93</p>
                   </div>
                 </div>
               </div>
@@ -156,7 +147,6 @@ const ContactPage = () => {
           >
             <h2 className="text-xl font-semibold mb-6 text-primary">Notre emplacement</h2>
             <div className="h-80 bg-gray-200 rounded-lg">
-              {/* Ici, vous pourriez intégrer une carte Google Maps ou une autre solution de cartographie */}
               <div className="w-full h-full flex items-center justify-center bg-gray-100 rounded-lg">
                 <p className="text-gray-500">Carte de localisation à intégrer ici</p>
               </div>
