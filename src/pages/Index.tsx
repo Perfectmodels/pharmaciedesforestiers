@@ -4,21 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-
-// Define type for product categories
-type ProductCategory = {
-  id: string;
-  name: string;
-  description: string | null;
-  is_pharmacy: boolean;
-  created_at: string;
-}
+import { ProductCategory } from "@/types/supabase";
 
 const Index = () => {
   const { data: categories } = useQuery({
     queryKey: ['categories'],
     queryFn: async () => {
-      // Work around type issues by using "any" here
       const { data, error } = await supabase
         .from('product_categories')
         .select('*')

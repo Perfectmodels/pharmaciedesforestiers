@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/components/ui/use-toast";
 import { useForm } from "react-hook-form";
+import { PharmacistAdvice, Pharmacist } from "@/types/supabase";
 import { 
   Form,
   FormControl,
@@ -16,29 +17,6 @@ import {
   FormLabel,
   FormMessage
 } from "@/components/ui/form";
-
-// Define types for our new tables
-type PharmacistAdvice = {
-  id: string;
-  user_id: string | null;
-  question: string;
-  answer: string | null;
-  status: string;
-  is_public: boolean;
-  created_at: string;
-  updated_at: string;
-}
-
-type Pharmacist = {
-  id: string;
-  user_id: string;
-  name: string;
-  qualification: string;
-  speciality: string | null;
-  image_url: string | null;
-  contact_email: string | null;
-  created_at: string;
-}
 
 const AdvicePage = () => {
   const [submitting, setSubmitting] = useState(false);
@@ -54,7 +32,6 @@ const AdvicePage = () => {
   const { data: publicAdvices } = useQuery({
     queryKey: ['public-advices'],
     queryFn: async () => {
-      // Work around type issues by using "any" here
       const { data, error } = await supabase
         .from('pharmacist_advices')
         .select('*')
@@ -71,7 +48,6 @@ const AdvicePage = () => {
   const { data: pharmacists } = useQuery({
     queryKey: ['pharmacists'],
     queryFn: async () => {
-      // Work around type issues by using "any" here
       const { data, error } = await supabase
         .from('pharmacists')
         .select('*')
@@ -88,7 +64,6 @@ const AdvicePage = () => {
       const session = await supabase.auth.getSession();
       const user = session?.data?.session?.user;
 
-      // Work around type issues by using "any" here
       await supabase.from('pharmacist_advices').insert({
         user_id: user?.id,
         question: values.question,
