@@ -7,8 +7,20 @@ import { supabase } from "@/integrations/supabase/client";
 import { ProductCategory } from "@/types/supabase";
 import { motion } from "framer-motion";
 import { Pill, Sparkles, Heart } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 const Index = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    // Autoplay the video when component mounts
+    if (videoRef.current) {
+      videoRef.current.play().catch(error => {
+        console.log("Video autoplay prevented:", error);
+      });
+    }
+  }, []);
+
   const { data: categories } = useQuery({
     queryKey: ['categories'],
     queryFn: async () => {
@@ -30,16 +42,25 @@ const Index = () => {
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <section 
-        className="relative h-[80vh] flex items-center"
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80')",
-          backgroundSize: "cover",
-          backgroundPosition: "center"
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+      {/* Hero Section with Video Background */}
+      <section className="relative h-[80vh] flex items-center overflow-hidden">
+        {/* Video Background */}
+        <div className="absolute inset-0 w-full h-full">
+          <video 
+            ref={videoRef}
+            className="absolute object-cover w-full h-full"
+            autoPlay
+            muted
+            loop
+            playsInline
+            src="https://www.facebook.com/share/v/15K743VAN9/"
+            poster="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80"
+          >
+            Your browser does not support the video tag.
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+        </div>
+
         <div className="container mx-auto px-4 relative z-10">
           <motion.div 
             initial={{ opacity: 0, x: -50 }}
