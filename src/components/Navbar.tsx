@@ -46,6 +46,12 @@ const Navbar = () => {
               Accueil
             </Link>
             <Link 
+              to="/pharmacy" 
+              className={`font-medium ${isActive('/pharmacy') ? 'text-pharmacy-green border-b-2 border-pharmacy-green' : 'text-pharmacy-dark hover:text-pharmacy-light-green'}`}
+            >
+              Pharmacie
+            </Link>
+            <Link 
               to="/pharmshop" 
               className={`font-medium ${isActive('/pharmshop') ? 'text-pharmacy-green border-b-2 border-pharmacy-green' : 'text-pharmacy-dark hover:text-pharmacy-light-green'}`}
             >
@@ -86,6 +92,13 @@ const Navbar = () => {
                 className={`font-medium p-2 ${isActive('/') ? 'bg-pharmacy-light-green/10 text-pharmacy-green' : 'text-pharmacy-dark hover:bg-pharmacy-light-green/10 hover:text-pharmacy-green'} rounded-md`}
               >
                 Accueil
+              </Link>
+              <Link 
+                to="/pharmacy" 
+                onClick={closeMenu}
+                className={`font-medium p-2 ${isActive('/pharmacy') ? 'bg-pharmacy-light-green/10 text-pharmacy-green' : 'text-pharmacy-dark hover:bg-pharmacy-light-green/10 hover:text-pharmacy-green'} rounded-md`}
+              >
+                Pharmacie
               </Link>
               <Link 
                 to="/pharmshop" 
