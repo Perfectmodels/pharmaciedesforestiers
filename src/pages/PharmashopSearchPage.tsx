@@ -9,16 +9,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { motion } from "framer-motion";
 import { Search, ArrowLeft, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-
-interface Cosmetic {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  image_url?: string;
-  brand: string;
-  category_id: string;
-}
+import { Cosmetic } from "@/types/supabase";
 
 const PharmashopSearchPage = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -37,7 +28,12 @@ const PharmashopSearchPage = () => {
       const { data, error } = await query;
       
       if (error) throw error;
-      return data as Cosmetic[];
+      
+      // Map database fields to our interface
+      return (data as any[]).map(item => ({
+        ...item,
+        in_stock: item.stock > 0 // Add in_stock property based on stock
+      })) as Cosmetic[];
     },
     enabled: true
   });
@@ -100,7 +96,7 @@ const PharmashopSearchPage = () => {
                   <CardHeader>
                     <CardTitle>{cosmetic.name}</CardTitle>
                     <CardDescription className="text-amber-600">
-                      {cosmetic.brand}
+                      {cosmetic.brand || "Produit de beauté"}
                     </CardDescription>
                   </CardHeader>
                   <CardContent>

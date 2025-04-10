@@ -9,16 +9,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { motion } from "framer-motion";
 import { Search, ArrowLeft, Pill } from "lucide-react";
 import { Link } from "react-router-dom";
-
-interface Medication {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  image_url?: string;
-  requires_prescription: boolean;
-  category_id: string;
-}
+import { Medication } from "@/types/supabase";
 
 const PharmacySearchPage = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -37,7 +28,13 @@ const PharmacySearchPage = () => {
       const { data, error } = await query;
       
       if (error) throw error;
-      return data as Medication[];
+      
+      // Map database fields to our interface
+      return (data as any[]).map(item => ({
+        ...item,
+        in_stock: item.stock > 0, // Add in_stock property based on stock
+        requires_prescription: item.is_prescription_required // Map to the interface field name
+      })) as Medication[];
     },
     enabled: true
   });
