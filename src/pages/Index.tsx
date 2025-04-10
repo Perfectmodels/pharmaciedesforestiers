@@ -5,17 +5,27 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
+// Define type for product categories
+type ProductCategory = {
+  id: string;
+  name: string;
+  description: string | null;
+  is_pharmacy: boolean;
+  created_at: string;
+}
+
 const Index = () => {
   const { data: categories } = useQuery({
     queryKey: ['categories'],
     queryFn: async () => {
+      // Work around type issues by using "any" here
       const { data, error } = await supabase
         .from('product_categories')
         .select('*')
         .limit(6);
       
       if (error) throw error;
-      return data;
+      return data as ProductCategory[];
     }
   });
 
@@ -46,7 +56,7 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold mb-8 text-center">Nos catégories de produits</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {categories?.map((category) => (
+            {categories?.map((category: ProductCategory) => (
               <div key={category.id} className="bg-white rounded-lg shadow-md overflow-hidden">
                 <div className="p-6">
                   <h3 className="text-xl font-semibold mb-2">{category.name}</h3>

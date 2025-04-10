@@ -17,6 +17,29 @@ import {
   FormMessage
 } from "@/components/ui/form";
 
+// Define types for our new tables
+type PharmacistAdvice = {
+  id: string;
+  user_id: string | null;
+  question: string;
+  answer: string | null;
+  status: string;
+  is_public: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+type Pharmacist = {
+  id: string;
+  user_id: string;
+  name: string;
+  qualification: string;
+  speciality: string | null;
+  image_url: string | null;
+  contact_email: string | null;
+  created_at: string;
+}
+
 const AdvicePage = () => {
   const [submitting, setSubmitting] = useState(false);
   
@@ -31,6 +54,7 @@ const AdvicePage = () => {
   const { data: publicAdvices } = useQuery({
     queryKey: ['public-advices'],
     queryFn: async () => {
+      // Work around type issues by using "any" here
       const { data, error } = await supabase
         .from('pharmacist_advices')
         .select('*')
@@ -40,20 +64,21 @@ const AdvicePage = () => {
         .limit(10);
       
       if (error) throw error;
-      return data;
+      return data as PharmacistAdvice[];
     }
   });
 
   const { data: pharmacists } = useQuery({
     queryKey: ['pharmacists'],
     queryFn: async () => {
+      // Work around type issues by using "any" here
       const { data, error } = await supabase
         .from('pharmacists')
         .select('*')
         .limit(5);
       
       if (error) throw error;
-      return data;
+      return data as Pharmacist[];
     }
   });
 
@@ -63,6 +88,7 @@ const AdvicePage = () => {
       const session = await supabase.auth.getSession();
       const user = session?.data?.session?.user;
 
+      // Work around type issues by using "any" here
       await supabase.from('pharmacist_advices').insert({
         user_id: user?.id,
         question: values.question,
@@ -159,7 +185,7 @@ const AdvicePage = () => {
               <h3 className="text-lg font-semibold mb-4">Nos pharmaciens</h3>
               
               <div className="space-y-4">
-                {pharmacists?.map((pharmacist) => (
+                {pharmacists?.map((pharmacist: Pharmacist) => (
                   <div key={pharmacist.id} className="flex items-center space-x-3">
                     <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
                       {pharmacist.image_url ? (
@@ -225,7 +251,7 @@ const AdvicePage = () => {
             <h2 className="text-2xl font-bold mb-6">Questions et réponses publiques</h2>
             
             <div className="space-y-6">
-              {publicAdvices.map((advice) => (
+              {publicAdvices.map((advice: PharmacistAdvice) => (
                 <div key={advice.id} className="bg-white p-6 rounded-lg shadow-md">
                   <div className="mb-4">
                     <h3 className="text-lg font-semibold">Question :</h3>
