@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sparkles, Search } from "lucide-react";
 import { CosmeticCategory } from "@/types/supabase";
 import { motion } from "framer-motion";
+import ProductShowcase from "@/components/ProductShowcase";
 
 const PharmashopPage = () => {
   const { data: categories, isLoading } = useQuery({
@@ -79,6 +80,16 @@ const PharmashopPage = () => {
       </div>
 
       <div className="container mx-auto px-4 py-16 -mt-10">
+        {/* Product Showcase Component */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.3 }}
+          className="bg-white rounded-lg shadow-xl p-6 mb-12"
+        >
+          <ProductShowcase />
+        </motion.div>
+
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -140,7 +151,7 @@ const PharmashopPage = () => {
         >
           <h2 className="text-2xl font-bold text-amber-700 mb-4">Nos marques</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {["Vichy", "La Roche-Posay", "Avène", "Bioderma"].map((brand, index) => (
+            {["Vichy", "La Roche-Posay", "Avène", "Bioderma", "L'Oréal", "Nuxe", "Kérastase", "Dior"].map((brand, index) => (
               <motion.div 
                 key={brand}
                 initial={{ opacity: 0, scale: 0.9 }}

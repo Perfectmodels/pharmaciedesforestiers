@@ -12,7 +12,7 @@ const CartButton = () => {
     <Button 
       asChild 
       variant={totalItems > 0 ? "default" : "ghost"} 
-      className="relative"
+      className={`relative ${totalItems > 0 ? 'bg-amber-600 hover:bg-amber-700' : ''}`}
     >
       <Link to="/cart">
         <ShoppingCart className="h-5 w-5" />
@@ -20,7 +20,7 @@ const CartButton = () => {
           <motion.span
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="absolute -top-2 -right-2 bg-primary text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center"
+            className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center"
           >
             {totalItems}
           </motion.span>
