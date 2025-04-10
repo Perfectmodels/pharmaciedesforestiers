@@ -28,13 +28,13 @@ const PharmashopPage = () => {
       <div 
         className="relative"
         style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80')",
+          backgroundImage: "url('https://scontent.flbv4-1.fna.fbcdn.net/v/t39.30808-6/486711411_1097437829094474_8515454394238185331_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=86c6b0&_nc_ohc=h45s_m3K-6cQ7kNvwFzi_GV&_nc_oc=Adkkiq1fb77FQttfmZPwJg-q7IADvH3gjGmCI6g3z91H6NGGTQP_sgJRCZoniWX7rX8&_nc_zt=23&_nc_ht=scontent.flbv4-1.fna&_nc_gid=P_Op3SvhjhYOfbl86evTkw&oh=00_AfHH83QKps7uQqeNxFwqnf5Aj9loEMgGJmJPw9BSyJliUQ&oe=67FDC9C7')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundAttachment: "fixed"
         }}
       >
-        <div className="absolute inset-0 bg-amber-900/30 backdrop-blur-sm"></div>
+        <div className="absolute inset-0 bg-amber-900/60 backdrop-blur-sm"></div>
         <div className="relative container mx-auto px-4 py-24">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
