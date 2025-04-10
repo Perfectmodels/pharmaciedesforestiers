@@ -7,6 +7,14 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
 
+interface CosmeticCategory {
+  id: string;
+  name: string;
+  description: string | null;
+  image_url: string | null;
+  created_at: string;
+}
+
 const PharmashopPage = () => {
   const { data: categories, isLoading } = useQuery({
     queryKey: ['cosmetic-categories'],
@@ -17,7 +25,7 @@ const PharmashopPage = () => {
         .order('name');
       
       if (error) throw error;
-      return data;
+      return data as CosmeticCategory[];
     }
   });
 

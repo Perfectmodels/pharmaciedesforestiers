@@ -7,6 +7,14 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Pill } from "lucide-react";
 
+interface MedicationCategory {
+  id: string;
+  name: string;
+  description: string | null;
+  image_url: string | null;
+  created_at: string;
+}
+
 const PharmacyPage = () => {
   const { data: categories, isLoading } = useQuery({
     queryKey: ['medication-categories'],
@@ -17,7 +25,7 @@ const PharmacyPage = () => {
         .order('name');
       
       if (error) throw error;
-      return data;
+      return data as MedicationCategory[];
     }
   });
 

@@ -44,3 +44,45 @@ export type Pharmacist = {
   contact_email: string | null;
   created_at: string;
 }
+
+export type MedicationCategory = {
+  id: string;
+  name: string;
+  description: string | null;
+  image_url: string | null;
+  created_at: string;
+}
+
+export type Medication = {
+  id: string;
+  name: string;
+  description: string | null;
+  price: number;
+  image_url: string | null;
+  category_id: string;
+  is_prescription_required: boolean;
+  stock: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export type CosmeticCategory = {
+  id: string;
+  name: string;
+  description: string | null;
+  image_url: string | null;
+  created_at: string;
+}
+
+export type Cosmetic = {
+  id: string;
+  name: string;
+  description: string | null;
+  price: number;
+  image_url: string | null;
+  category_id: string;
+  brand: string | null;
+  stock: number;
+  created_at: string;
+  updated_at: string;
+}

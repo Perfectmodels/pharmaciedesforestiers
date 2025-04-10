@@ -34,7 +34,11 @@ const App = () => (
             <Route path="/advice" element={<AdvicePage />} />
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/pharmacy" element={<PharmacyPage />} />
+            <Route path="/pharmacy/category/:id" element={<PharmacyPage />} />
+            <Route path="/pharmacy/search" element={<PharmacyPage />} />
             <Route path="/pharmashop" element={<PharmashopPage />} />
+            <Route path="/pharmashop/category/:id" element={<PharmashopPage />} />
+            <Route path="/pharmashop/search" element={<PharmashopPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

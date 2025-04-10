@@ -41,7 +41,7 @@ const AdvicePage = () => {
         .limit(10);
       
       if (error) throw error;
-      return data as unknown as PharmacistAdvice[];
+      return data as PharmacistAdvice[];
     }
   });
 
@@ -54,7 +54,7 @@ const AdvicePage = () => {
         .limit(5);
       
       if (error) throw error;
-      return data as unknown as Pharmacist[];
+      return data as Pharmacist[];
     }
   });
 

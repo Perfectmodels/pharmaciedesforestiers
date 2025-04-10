@@ -16,7 +16,7 @@ const Index = () => {
         .limit(6);
       
       if (error) throw error;
-      return data as unknown as ProductCategory[];
+      return data as ProductCategory[];
     }
   });
 
@@ -32,10 +32,10 @@ const Index = () => {
             </p>
             <div className="flex flex-wrap gap-4">
               <Button asChild size="lg">
-                <Link to="/products">Nos produits</Link>
+                <Link to="/pharmacy">Espace Pharmacie</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link to="/advice">Conseil personnalisé</Link>
+                <Link to="/pharmashop">Espace Cosmétique</Link>
               </Button>
             </div>
           </div>
@@ -53,7 +53,9 @@ const Index = () => {
                   <h3 className="text-xl font-semibold mb-2">{category.name}</h3>
                   <p className="text-gray-600 mb-4">{category.description}</p>
                   <Button asChild variant="outline">
-                    <Link to={`/categories/${category.id}`}>Voir les produits</Link>
+                    <Link to={category.is_pharmacy ? `/pharmacy` : `/pharmashop`}>
+                      Voir les produits
+                    </Link>
                   </Button>
                 </div>
               </div>
