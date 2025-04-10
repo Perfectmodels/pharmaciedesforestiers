@@ -57,11 +57,11 @@ const AdviceForm = () => {
   };
 
   return (
-    <div className="lg:col-span-2 bg-white p-6 rounded-lg shadow-md">
+    <div className="lg:col-span-2 bg-white p-4 md:p-6 rounded-lg shadow-md">
       <h2 className="text-xl font-semibold mb-6">Posez votre question à un pharmacien</h2>
       
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 md:space-y-6">
           <FormField
             control={form.control}
             name="name"
