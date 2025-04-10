@@ -11,6 +11,8 @@ import PharmacySearchPage from "@/pages/PharmacySearchPage";
 import PharmashopSearchPage from "@/pages/PharmashopSearchPage";
 import PharmacyCategoryPage from "@/pages/PharmacyCategoryPage";
 import PharmashopCategoryPage from "@/pages/PharmashopCategoryPage";
+import AboutPage from "@/pages/AboutPage";
+import ContactPage from "@/pages/ContactPage";
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
         <Route path="/" element={<Index />} />
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/advice" element={<AdvicePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/pharmacy" element={<PharmacyPage />} />
         <Route path="/pharmacy/search" element={<PharmacySearchPage />} />
         <Route path="/pharmacy/category/:categoryId" element={<PharmacyCategoryPage />} />
