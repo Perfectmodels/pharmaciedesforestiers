@@ -44,12 +44,12 @@ const NavBar: React.FC = () => {
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <Link 
           to="/" 
-          className="flex items-center gap-2 text-primary hover:opacity-80 transition-opacity"
+          className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           aria-label="Accueil"
         >
           <img 
             src="https://scontent.flbv4-1.fna.fbcdn.net/v/t39.30808-6/333989805_933322024336452_1558849569655182083_n.png?_nc_cat=104&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=GtCiCUwPMIkQ7kNvwGo-GTL&_nc_oc=Admkz39GHP2bRhVM9WTO_v20ZDEH1LZynDMb1ue2Sno-GcQZFa_UzKIUsIzOKLcZ4yQ&_nc_zt=23&_nc_ht=scontent.flbv4-1.fna&_nc_gid=v36Lvucx4ReHqpGQAskHgw&oh=00_AfGn-5nnXYb1rTeKYFy3IzP978a7trVduzw6J50-otzpUQ&oe=67FDE507" 
-            alt="Logo Pharmacie des Forestiers" 
+            alt="Logo" 
             className="h-10 w-10 object-contain rounded-full"
           />
         </Link>
