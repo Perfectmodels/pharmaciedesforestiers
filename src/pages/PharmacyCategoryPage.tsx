@@ -5,10 +5,11 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Pill, ArrowLeft, ShoppingCart } from "lucide-react";
+import { Pill, ArrowLeft } from "lucide-react";
 import { Medication } from "@/types/supabase";
+import MedicationCard from "@/components/MedicationCard";
 
 const PharmacyCategoryPage = () => {
   const { categoryId } = useParams<{ categoryId: string }>();
@@ -83,46 +84,11 @@ const PharmacyCategoryPage = () => {
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
               >
                 {medications.map((medication, index) => (
-                  <motion.div
+                  <MedicationCard 
                     key={medication.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                  >
-                    <Card className="overflow-hidden h-full hover:shadow-lg transition-shadow">
-                      <div className="h-48 overflow-hidden bg-green-50 flex items-center justify-center">
-                        {medication.image_url ? (
-                          <img 
-                            src={medication.image_url} 
-                            alt={medication.name} 
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <Pill className="h-16 w-16 text-green-200" />
-                        )}
-                      </div>
-                      <CardHeader>
-                        <CardTitle>{medication.name}</CardTitle>
-                        <CardDescription>
-                          {medication.is_prescription_required && (
-                            <span className="inline-block bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded mt-1">
-                              Nécessite une ordonnance
-                            </span>
-                          )}
-                        </CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="line-clamp-3 text-gray-600">{medication.description}</p>
-                      </CardContent>
-                      <CardFooter className="flex justify-between">
-                        <span className="font-semibold text-green-700">{medication.price.toLocaleString()} FCFA</span>
-                        <Button className="bg-green-600 hover:bg-green-700">
-                          <ShoppingCart className="h-4 w-4 mr-2" />
-                          Ajouter
-                        </Button>
-                      </CardFooter>
-                    </Card>
-                  </motion.div>
+                    medication={medication}
+                    index={index}
+                  />
                 ))}
               </motion.div>
             ) : (

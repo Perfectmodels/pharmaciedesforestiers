@@ -5,10 +5,11 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Sparkles, ArrowLeft, ShoppingCart } from "lucide-react";
+import { Sparkles, ArrowLeft } from "lucide-react";
 import { Cosmetic } from "@/types/supabase";
+import CosmeticCard from "@/components/CosmeticCard";
 
 const PharmashopCategoryPage = () => {
   const { categoryId } = useParams<{ categoryId: string }>();
@@ -83,42 +84,11 @@ const PharmashopCategoryPage = () => {
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
               >
                 {cosmetics.map((cosmetic, index) => (
-                  <motion.div
+                  <CosmeticCard 
                     key={cosmetic.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                  >
-                    <Card className="overflow-hidden h-full hover:shadow-lg transition-shadow">
-                      <div className="h-48 overflow-hidden bg-amber-50 flex items-center justify-center">
-                        {cosmetic.image_url ? (
-                          <img 
-                            src={cosmetic.image_url} 
-                            alt={cosmetic.name} 
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <Sparkles className="h-16 w-16 text-amber-200" />
-                        )}
-                      </div>
-                      <CardHeader>
-                        <CardTitle>{cosmetic.name}</CardTitle>
-                        <CardDescription className="text-amber-600">
-                          {cosmetic.brand || "Produit de beauté"}
-                        </CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="line-clamp-3 text-gray-600">{cosmetic.description}</p>
-                      </CardContent>
-                      <CardFooter className="flex justify-between">
-                        <span className="font-semibold text-amber-700">{cosmetic.price.toLocaleString()} FCFA</span>
-                        <Button className="bg-amber-500 hover:bg-amber-600">
-                          <ShoppingCart className="h-4 w-4 mr-2" />
-                          Ajouter
-                        </Button>
-                      </CardFooter>
-                    </Card>
-                  </motion.div>
+                    cosmetic={cosmetic}
+                    index={index}
+                  />
                 ))}
               </motion.div>
             ) : (

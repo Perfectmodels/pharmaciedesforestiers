@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -35,6 +36,11 @@ const Footer = () => {
                   À Propos
                 </Link>
               </li>
+              <li>
+                <Link to="/cart" className="text-sm text-gray-600 hover:text-primary">
+                  Panier
+                </Link>
+              </li>
             </ul>
           </div>
           
@@ -42,12 +48,12 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4">Catégories</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/categories/pharmacy" className="text-sm text-gray-600 hover:text-primary">
+                <Link to="/pharmacy" className="text-sm text-gray-600 hover:text-primary">
                   Médicaments
                 </Link>
               </li>
               <li>
-                <Link to="/categories/cosmetics" className="text-sm text-gray-600 hover:text-primary">
+                <Link to="/pharmashop" className="text-sm text-gray-600 hover:text-primary">
                   Cosmétiques
                 </Link>
               </li>
