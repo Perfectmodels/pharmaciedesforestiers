@@ -1,5 +1,11 @@
+
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import Layout from "@/components/Layout";
+import PageHeader from "@/components/PageHeader";
+import { Button } from "@/components/ui/button";
+import { FileQuestion } from "lucide-react";
 
 const NotFound = () => {
   const location = useLocation();
@@ -12,15 +18,23 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
-      </div>
-    </div>
+    <Layout>
+      <PageHeader
+        title="404 - Page introuvable"
+        align="center"
+        bgColor="bg-gray-50"
+      >
+        <div className="flex flex-col items-center">
+          <FileQuestion className="w-20 h-20 text-gray-400 mb-6" />
+          <p className="text-xl text-gray-600 mb-8">
+            Désolé, la page que vous recherchez n'existe pas.
+          </p>
+          <Button asChild>
+            <Link to="/">Retour à l'accueil</Link>
+          </Button>
+        </div>
+      </PageHeader>
+    </Layout>
   );
 };
 
