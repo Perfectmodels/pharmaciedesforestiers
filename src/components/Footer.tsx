@@ -7,9 +7,9 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-lg font-semibold mb-4">Pharmacie Santé</h3>
+            <h3 className="text-lg font-semibold mb-4">Pharmacie des Forestiers</h3>
             <p className="text-sm text-gray-600">
-              Votre partenaire de confiance pour tous vos besoins en santé et beauté.
+              Votre partenaire de confiance pour tous vos besoins en santé et beauté à Libreville.
             </p>
           </div>
           
@@ -58,16 +58,16 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Contact</h3>
             <address className="not-italic text-sm text-gray-600">
-              <p>Rue de la Pharmacie, 12</p>
-              <p>75000 Paris, France</p>
-              <p className="mt-2">Email: contact@pharmacie-sante.fr</p>
-              <p>Tél: +33 1 23 45 67 89</p>
+              <p>Galerie mbolo, Libreville</p>
+              <p>Gabon</p>
+              <p className="mt-2">Email: contact@pharmaciedesforestiers.ga</p>
+              <p>Tél: +241 XX XX XX XX</p>
             </address>
           </div>
         </div>
         
         <div className="border-t border-gray-200 mt-8 pt-8 text-center text-sm text-gray-600">
-          <p>&copy; {new Date().getFullYear()} Pharmacie Santé. Tous droits réservés.</p>
+          <p>&copy; {new Date().getFullYear()} Pharmacie des Forestiers. Tous droits réservés.</p>
         </div>
       </div>
     </footer>

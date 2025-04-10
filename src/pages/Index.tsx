@@ -16,7 +16,7 @@ const Index = () => {
         .limit(6);
       
       if (error) throw error;
-      return data as ProductCategory[];
+      return data as unknown as ProductCategory[];
     }
   });
 
@@ -26,9 +26,9 @@ const Index = () => {
       <section className="bg-gradient-to-r from-primary/20 to-primary/5 py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl">
-            <h1 className="text-4xl font-bold mb-4">Votre santé, notre priorité</h1>
+            <h1 className="text-4xl font-bold mb-4">Pharmacie des Forestiers</h1>
             <p className="text-lg text-gray-700 mb-8">
-              Découvrez notre gamme complète de produits pharmaceutiques et de beauté. Nos pharmaciens sont à votre service pour vous conseiller.
+              Découvrez notre gamme complète de produits pharmaceutiques et de beauté à la Galerie mbolo, Libreville. Nos pharmaciens sont à votre service pour vous conseiller.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button asChild size="lg">
@@ -69,7 +69,7 @@ const Index = () => {
             <div className="md:w-1/2">
               <h2 className="text-3xl font-bold mb-4">Besoin d'un conseil de pharmacien ?</h2>
               <p className="text-gray-700 mb-6">
-                Nos pharmaciens experts sont disponibles pour répondre à toutes vos questions sur vos médicaments, symptômes ou préoccupations de santé.
+                Nos pharmaciens experts de la Pharmacie des Forestiers sont disponibles pour répondre à toutes vos questions sur vos médicaments, symptômes ou préoccupations de santé.
               </p>
               <Button asChild size="lg">
                 <Link to="/advice">Demander un conseil</Link>

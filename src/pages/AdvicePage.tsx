@@ -41,7 +41,7 @@ const AdvicePage = () => {
         .limit(10);
       
       if (error) throw error;
-      return data as PharmacistAdvice[];
+      return data as unknown as PharmacistAdvice[];
     }
   });
 
@@ -54,7 +54,7 @@ const AdvicePage = () => {
         .limit(5);
       
       if (error) throw error;
-      return data as Pharmacist[];
+      return data as unknown as Pharmacist[];
     }
   });
 
@@ -91,7 +91,7 @@ const AdvicePage = () => {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-12">
-        <h1 className="text-3xl font-bold mb-8 text-center">Conseil de Pharmacien</h1>
+        <h1 className="text-3xl font-bold mb-8 text-center">Conseil de Pharmacien - Pharmacie des Forestiers</h1>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Formulaire de demande */}
