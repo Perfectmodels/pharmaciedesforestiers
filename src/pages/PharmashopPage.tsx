@@ -26,17 +26,23 @@ const PharmashopPage = () => {
 
   return (
     <Layout>
-      <div 
-        className="relative"
-        style={{
-          backgroundImage: "url('https://scontent.flbv4-1.fna.fbcdn.net/v/t39.30808-6/486711411_1097437829094474_8515454394238185331_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=86c6b0&_nc_ohc=h45s_m3K-6cQ7kNvwFzi_GV&_nc_oc=Adkkiq1fb77FQttfmZPwJg-q7IADvH3gjGmCI6g3z91H6NGGTQP_sgJRCZoniWX7rX8&_nc_zt=23&_nc_ht=scontent.flbv4-1.fna&_nc_gid=P_Op3SvhjhYOfbl86evTkw&oh=00_AfHH83QKps7uQqeNxFwqnf5Aj9loEMgGJmJPw9BSyJliUQ&oe=67FDC9C7')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundAttachment: "fixed"
-        }}
-      >
-        <div className="absolute inset-0 bg-amber-900/60 backdrop-blur-sm"></div>
-        <div className="relative container mx-auto px-4 py-24">
+      <div className="relative">
+        <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
+          <div className="relative w-full h-full pt-[56.25%]">
+            <iframe 
+              src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2FGrandePharmaciedesForestiers%2Fvideos%2F9438898679521292%2F&show_text=false&width=380&t=0" 
+              className="absolute inset-0 w-full h-full"
+              style={{ border: "none", overflow: "hidden" }}
+              scrolling="no" 
+              frameBorder="0" 
+              allowFullScreen={true} 
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              title="Vidéo Pharmacie des Forestiers"
+            />
+          </div>
+        </div>
+        <div className="absolute inset-0 bg-amber-900/70 backdrop-blur-sm z-10"></div>
+        <div className="relative container mx-auto px-4 py-24 z-20">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
