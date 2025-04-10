@@ -32,8 +32,7 @@ const PharmacySearchPage = () => {
       // Map database fields to our interface
       return (data as any[]).map(item => ({
         ...item,
-        in_stock: item.stock > 0, // Add in_stock property based on stock
-        requires_prescription: item.is_prescription_required // Map to the interface field name
+        in_stock: item.stock > 0 // Add in_stock property based on stock
       })) as Medication[];
     },
     enabled: true
@@ -97,7 +96,7 @@ const PharmacySearchPage = () => {
                   <CardHeader>
                     <CardTitle>{medication.name}</CardTitle>
                     <CardDescription>
-                      {medication.requires_prescription && (
+                      {medication.is_prescription_required && (
                         <span className="inline-block bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded mt-1">
                           Nécessite une ordonnance
                         </span>
