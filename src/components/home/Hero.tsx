@@ -3,37 +3,45 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Pill, Sparkles } from "lucide-react";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 
 const Hero = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    // Autoplay the video when component mounts
-    if (videoRef.current) {
-      videoRef.current.play().catch(error => {
-        console.log("Video autoplay prevented:", error);
-      });
-    }
-  }, []);
-
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+  
   return (
     <section className="relative h-[80vh] flex items-center overflow-hidden">
       {/* Video Background */}
       <div className="absolute inset-0 w-full h-full">
-        <video 
-          ref={videoRef}
-          className="absolute object-cover w-full h-full"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80"
-        >
-          <source src="https://player.vimeo.com/external/423576083.hd.mp4?s=9bcc9ec0fe4ff62f2d1c447f5fad414eec1124c1&profile_id=175&oauth2_token_id=57447761" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
+          <iframe 
+            src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2FGrandePharmaciedesForestiers%2Fvideos%2F822139786400223%2F&show_text=false&width=560&t=0" 
+            width="100%" 
+            height="100%" 
+            style={{ 
+              border: "none", 
+              overflow: "hidden", 
+              position: "absolute", 
+              top: "50%", 
+              left: "50%", 
+              transform: "translate(-50%, -50%)", 
+              minWidth: "100%", 
+              minHeight: "100%", 
+              objectFit: "cover" 
+            }}
+            scrolling="no" 
+            frameBorder="0" 
+            allowFullScreen={true} 
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            title="Vidéo Pharmacie des Forestiers"
+            onLoad={() => setIframeLoaded(true)}
+          />
+          {!iframeLoaded && (
+            <div className="absolute inset-0 bg-green-800/20 flex items-center justify-center">
+              <div className="w-12 h-12 border-4 border-green-600 border-t-transparent rounded-full animate-spin"></div>
+            </div>
+          )}
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent"></div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
