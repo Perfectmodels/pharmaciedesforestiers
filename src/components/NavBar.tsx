@@ -16,7 +16,7 @@ const NavBar: React.FC = () => {
     <div className="w-full bg-white shadow-sm">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <Link to="/" className="text-2xl font-bold text-primary">
-          Pharmacie Santé
+          Pharmacie des Forestiers
         </Link>
         
         <NavigationMenu>
@@ -28,36 +28,65 @@ const NavBar: React.FC = () => {
             </NavigationMenuItem>
             
             <NavigationMenuItem>
-              <NavigationMenuTrigger>Produits</NavigationMenuTrigger>
+              <NavigationMenuTrigger className="text-green-700 hover:text-green-800">Pharmacie</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] lg:grid-cols-2">
                   <li className="row-span-3">
                     <NavigationMenuLink asChild>
                       <Link
-                        className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-primary/50 to-primary p-6 no-underline outline-none focus:shadow-md"
-                        to="/products"
+                        className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-green-600/50 to-green-700 p-6 no-underline outline-none focus:shadow-md"
+                        to="/pharmacy"
                       >
                         <div className="mb-2 mt-4 text-lg font-medium text-white">
-                          Tous nos produits
+                          Espace Pharmacie
                         </div>
                         <p className="text-sm leading-tight text-white/90">
-                          Découvrez notre gamme complète de produits pharmaceutiques et cosmétiques.
+                          Tous vos médicaments et produits de santé
                         </p>
                       </Link>
                     </NavigationMenuLink>
                   </li>
-                  <ListItem href="/categories/pharmacy" title="Médicaments">
+                  <ListItem href="/pharmacy/category/1" title="Médicaments">
                     Médicaments et produits de santé
                   </ListItem>
-                  <ListItem href="/categories/cosmetics" title="Cosmétiques">
-                    Produits de beauté et soins personnels
+                  <ListItem href="/pharmacy/ordonnances" title="Ordonnances">
+                    Renouvellement et suivi d'ordonnances
                   </ListItem>
                 </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
             
             <NavigationMenuItem>
-              <Link to="/advice" className="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">
+              <NavigationMenuTrigger className="text-amber-600 hover:text-amber-700">Pharmashop</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] lg:grid-cols-2">
+                  <li className="row-span-3">
+                    <NavigationMenuLink asChild>
+                      <Link
+                        className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-amber-500/50 to-amber-600 p-6 no-underline outline-none focus:shadow-md"
+                        to="/pharmashop"
+                      >
+                        <div className="mb-2 mt-4 text-lg font-medium text-white">
+                          Espace Pharmashop
+                        </div>
+                        <p className="text-sm leading-tight text-white/90">
+                          Découvrez notre gamme de produits cosmétiques et de beauté
+                        </p>
+                      </Link>
+                    </NavigationMenuLink>
+                  </li>
+                  <ListItem href="/pharmashop/category/1" title="Cosmétiques">
+                    Produits de beauté et soins personnels
+                  </ListItem>
+                  <ListItem href="/pharmashop/nouveautes" title="Nouveautés">
+                    Découvrez nos dernières nouveautés
+                  </ListItem>
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            
+            <NavigationMenuItem>
+              <Link to="/advice" className="px-3 py-2 text-sm font-medium text-red-600 hover:text-red-700">
                 Conseil de Pharmacien
               </Link>
             </NavigationMenuItem>

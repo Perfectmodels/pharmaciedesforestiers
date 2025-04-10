@@ -9,6 +9,8 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import AdvicePage from "./pages/AdvicePage";
 import AuthPage from "./pages/AuthPage";
+import PharmacyPage from "./pages/PharmacyPage";
+import PharmashopPage from "./pages/PharmashopPage";
 
 // Create a new QueryClient instance with proper configuration
 const queryClient = new QueryClient({
@@ -31,6 +33,8 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/advice" element={<AdvicePage />} />
             <Route path="/auth" element={<AuthPage />} />
+            <Route path="/pharmacy" element={<PharmacyPage />} />
+            <Route path="/pharmashop" element={<PharmashopPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
