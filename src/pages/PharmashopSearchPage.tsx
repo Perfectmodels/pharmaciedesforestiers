@@ -14,9 +14,9 @@ import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import CosmeticCard from "@/components/CosmeticCard";
 
-// Sample data for expanded catalog
-interface ExtendedCosmetic extends Cosmetic {
-  brand?: string;
+// Sample data for expanded catalog - making sure brand is not optional but nullable to match Cosmetic interface
+interface ExtendedCosmetic extends Omit<Cosmetic, 'brand'> {
+  brand: string | null;
 }
 
 // This would be a subset of your products from the ProductShowcase component
@@ -176,7 +176,7 @@ const PharmashopSearchPage = () => {
       // Add sample products that don't exist in the database results
       filteredSampleProducts.forEach(sampleProduct => {
         if (!combinedProducts.some(product => product.id === sampleProduct.id)) {
-          combinedProducts.push(sampleProduct);
+          combinedProducts.push(sampleProduct as Cosmetic);
         }
       });
       
