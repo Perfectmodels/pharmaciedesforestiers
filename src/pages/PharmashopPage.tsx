@@ -6,14 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
-
-interface CosmeticCategory {
-  id: string;
-  name: string;
-  description: string | null;
-  image_url: string | null;
-  created_at: string;
-}
+import { CosmeticCategory } from "@/types/supabase";
 
 const PharmashopPage = () => {
   const { data: categories, isLoading } = useQuery({

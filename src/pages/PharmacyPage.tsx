@@ -6,14 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Pill } from "lucide-react";
-
-interface MedicationCategory {
-  id: string;
-  name: string;
-  description: string | null;
-  image_url: string | null;
-  created_at: string;
-}
+import { MedicationCategory } from "@/types/supabase";
 
 const PharmacyPage = () => {
   const { data: categories, isLoading } = useQuery({
