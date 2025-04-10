@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,19 +15,49 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/components/ui/use-toast";
 import { useNavigate } from "react-router-dom";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const AuthPage = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [session, setSession] = useState(null);
   const navigate = useNavigate();
   
   const form = useForm({
     defaultValues: {
       email: "",
       password: "",
-      confirmPassword: ""
+      confirmPassword: "",
+      rememberMe: false
     }
   });
+
+  useEffect(() => {
+    // Vérifier si l'utilisateur est déjà connecté
+    const checkSession = async () => {
+      const { data } = await supabase.auth.getSession();
+      setSession(data.session);
+      
+      if (data.session) {
+        // Rediriger l'utilisateur déjà connecté
+        navigate("/");
+      }
+    };
+    
+    checkSession();
+    
+    // S'abonner aux changements d'état d'authentification
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setSession(session);
+        if (session) {
+          navigate("/");
+        }
+      }
+    );
+    
+    return () => subscription.unsubscribe();
+  }, [navigate]);
 
   const onSubmit = async (values: any) => {
     setLoading(true);
@@ -47,13 +77,13 @@ const AuthPage = () => {
           description: "Vous êtes maintenant connecté."
         });
         
-        navigate("/");
       } else {
         // Signup
         if (values.password !== values.confirmPassword) {
           form.setError("confirmPassword", {
             message: "Les mots de passe ne correspondent pas."
           });
+          setLoading(false);
           return;
         }
         
@@ -71,11 +101,28 @@ const AuthPage = () => {
       }
     } catch (error: any) {
       console.error("Erreur d'authentification:", error);
-      toast({
-        title: "Erreur",
-        description: error.message || "Une erreur est survenue. Veuillez réessayer.",
-        variant: "destructive"
-      });
+      
+      // Gestion des erreurs spécifiques
+      if (error.code === "user_already_exists") {
+        toast({
+          title: "Erreur d'inscription",
+          description: "Un compte avec cet email existe déjà. Veuillez vous connecter.",
+          variant: "destructive"
+        });
+        setIsLogin(true); // Basculer vers le formulaire de connexion
+      } else if (error.code === "invalid_login_credentials") {
+        toast({
+          title: "Erreur de connexion",
+          description: "Email ou mot de passe incorrect. Veuillez réessayer.",
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "Erreur",
+          description: error.message || "Une erreur est survenue. Veuillez réessayer.",
+          variant: "destructive"
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -145,6 +192,26 @@ const AuthPage = () => {
                         />
                       </FormControl>
                       <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+              
+              {isLogin && (
+                <FormField
+                  control={form.control}
+                  name="rememberMe"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>Se souvenir de moi</FormLabel>
+                      </div>
                     </FormItem>
                   )}
                 />

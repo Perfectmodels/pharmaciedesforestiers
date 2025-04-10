@@ -9,9 +9,36 @@ import {
   NavigationMenuTrigger 
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { User } from "@supabase/supabase-js";
 
 const NavBar: React.FC = () => {
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    // Récupérer la session utilisateur au chargement
+    const getSession = async () => {
+      const { data } = await supabase.auth.getSession();
+      setUser(data.session?.user || null);
+    };
+    
+    getSession();
+    
+    // S'abonner aux changements d'état d'authentification
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setUser(session?.user || null);
+      }
+    );
+    
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+  };
+
   return (
     <div className="w-full bg-white shadow-sm">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
@@ -106,9 +133,23 @@ const NavBar: React.FC = () => {
         </NavigationMenu>
         
         <div className="flex items-center space-x-4">
-          <Link to="/auth" className="text-sm font-medium text-gray-700 hover:text-primary">
-            Connexion
-          </Link>
+          {user ? (
+            <div className="flex items-center space-x-4">
+              <span className="text-sm font-medium text-gray-700">
+                {user.email}
+              </span>
+              <button 
+                onClick={handleSignOut}
+                className="text-sm font-medium text-red-600 hover:text-red-700"
+              >
+                Déconnexion
+              </button>
+            </div>
+          ) : (
+            <Link to="/auth" className="text-sm font-medium text-gray-700 hover:text-primary">
+              Connexion
+            </Link>
+          )}
         </div>
       </div>
     </div>
