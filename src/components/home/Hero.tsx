@@ -28,9 +28,9 @@ const Hero = () => {
           muted
           loop
           playsInline
-          src="https://www.facebook.com/share/v/15K743VAN9/"
           poster="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80"
         >
+          <source src="https://player.vimeo.com/external/423576083.hd.mp4?s=9bcc9ec0fe4ff62f2d1c447f5fad414eec1124c1&profile_id=175&oauth2_token_id=57447761" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>

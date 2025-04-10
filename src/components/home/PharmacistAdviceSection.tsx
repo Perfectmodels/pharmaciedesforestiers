@@ -37,7 +37,7 @@ const PharmacistAdviceSection = () => {
             <img 
               src="https://images.unsplash.com/photo-1631549916768-4119b4123a21?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
               alt="Pharmacien" 
-              className="rounded-lg shadow-xl w-full h-auto"
+              className="rounded-lg shadow-xl w-full h-auto object-cover transition-transform duration-500 hover:scale-105"
             />
           </motion.div>
         </div>
