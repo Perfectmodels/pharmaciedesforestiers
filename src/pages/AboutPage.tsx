@@ -24,12 +24,12 @@ const AboutPage = () => {
             >
               <h2 className="text-xl font-semibold mb-4 text-primary">Notre Histoire</h2>
               <p className="text-gray-700 mb-4">
-                Fondée en 2010, la Pharmacie des Forestiers est née de la volonté d'offrir des services pharmaceutiques de qualité 
-                à la population locale. Depuis plus de 15 ans, nous nous efforçons de répondre aux besoins de santé de notre communauté 
+                Fondée en ....., la Pharmacie des Forestiers est née de la volonté d'offrir des services pharmaceutiques de qualité 
+                à la population locale. Depuis plus de xxx ans, nous nous efforçons de répondre aux besoins de santé de notre communauté 
                 avec dévouement et professionnalisme.
               </p>
               <p className="text-gray-700">
-                Située au cœur du quartier des Forestiers, notre pharmacie est devenue un point de repère pour les habitants 
+                Située au cœur de Libreville, notre pharmacie est devenue un point de repère pour les habitants 
                 cherchant conseils, médicaments et produits de beauté de qualité.
               </p>
             </motion.div>
