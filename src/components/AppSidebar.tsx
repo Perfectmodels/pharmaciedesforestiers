@@ -1,10 +1,9 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import { User } from "@supabase/supabase-js";
 import {
   Home,
-  Pills,
+  Pill,
   ShoppingBag,
   MessageCircle,
   Info,
@@ -61,7 +60,7 @@ const AppSidebar = ({ user, handleSignOut }: AppSidebarProps) => {
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link to="/pharmacy">
-                    <Pills className="w-5 h-5" />
+                    <Pill className="w-5 h-5" />
                     <span>Pharmacie</span>
                   </Link>
                 </SidebarMenuButton>
