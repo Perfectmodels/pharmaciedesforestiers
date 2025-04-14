@@ -16,6 +16,7 @@ import ContactPage from "@/pages/ContactPage";
 import { CartProvider } from "@/contexts/CartContext";
 import CartPage from "@/pages/CartPage";
 import CheckoutPage from "@/pages/CheckoutPage";
+import PrescriptionPage from "@/pages/PrescriptionPage";
 import { Toaster } from "@/components/ui/sonner";
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
           <Route path="/pharmacy" element={<PharmacyPage />} />
           <Route path="/pharmacy/search" element={<PharmacySearchPage />} />
           <Route path="/pharmacy/category/:categoryId" element={<PharmacyCategoryPage />} />
+          <Route path="/pharmacy/ordonnances" element={<PrescriptionPage />} />
           <Route path="/pharmashop" element={<PharmashopPage />} />
           <Route path="/pharmashop/search" element={<PharmashopSearchPage />} />
           <Route path="/pharmashop/category/:categoryId" element={<PharmashopCategoryPage />} />

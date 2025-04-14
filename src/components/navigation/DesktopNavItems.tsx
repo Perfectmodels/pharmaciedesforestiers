@@ -41,7 +41,7 @@ const DesktopNavItems: React.FC = () => {
               Médicaments et produits de santé
             </NavigationListItem>
             <NavigationListItem href="/pharmacy/ordonnances" title="Ordonnances">
-              Renouvellement et suivi d'ordonnances
+              Traitement, suivi et renouvellement d'ordonnances
             </NavigationListItem>
           </ul>
         </NavigationMenuContent>
