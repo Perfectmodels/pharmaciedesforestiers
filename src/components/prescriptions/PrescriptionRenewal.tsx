@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FileRefresh, RefreshCw, CalendarCheck } from "lucide-react";
+import { RefreshCw, CalendarCheck, FileText } from "lucide-react";
 import { toast } from "sonner";
 
 interface Medication {
@@ -107,7 +107,7 @@ const PrescriptionRenewal: React.FC = () => {
               </div>
             ) : (
               <div className="text-center py-6 border rounded-md">
-                <FileRefresh className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+                <FileText className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
                 <p className="text-sm text-muted-foreground">
                   Aucun médicament disponible pour renouvellement
                 </p>
