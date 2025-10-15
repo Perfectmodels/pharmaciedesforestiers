@@ -1,0 +1,144 @@
+// Datasource and generator
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+enum Role {
+  ADMIN
+  MEDECIN
+  INFIRMIER
+  SECRETAIRE
+  PHARMACIEN
+  PATIENT
+}
+
+enum PaymentMethod {
+  CASH
+  MOBILE_MONEY
+  VIREMENT
+}
+
+// User and auth
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  phone         String?  @unique
+  passwordHash  String
+  firstName     String
+  lastName      String
+  role          Role
+  twoFAEnabled  Boolean  @default(false)
+  twoFASecret   String?  @db.VarChar(128)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  staffProfile  StaffProfile?
+  patient       Patient?
+}
+
+model StaffProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id])
+  specialty   String?
+  bio         String?
+  // schedules, leaves
+  schedules   Schedule[]
+}
+
+model Patient {
+  id              String          @id @default(cuid())
+  userId          String?         @unique
+  user            User?           @relation(fields: [userId], references: [id])
+  birthDate       DateTime?
+  bloodGroup      String?
+  allergies       String?
+  medicalHistory  String? // encrypted
+  consultations   Consultation[]
+  files           PatientFile[]
+}
+
+model Consultation {
+  id            String   @id @default(cuid())
+  patientId     String
+  patient       Patient  @relation(fields: [patientId], references: [id])
+  doctorId      String
+  doctor        User     @relation(fields: [doctorId], references: [id])
+  date          DateTime @default(now())
+  notes         String?  // encrypted
+  prescription  String?  // encrypted
+  createdAt     DateTime @default(now())
+}
+
+model Appointment {
+  id           String   @id @default(cuid())
+  patientId    String
+  patient      Patient  @relation(fields: [patientId], references: [id])
+  doctorId     String
+  doctor       User     @relation(fields: [doctorId], references: [id])
+  start        DateTime
+  end          DateTime
+  status       String   @default("scheduled")
+  createdAt    DateTime @default(now())
+}
+
+model Invoice {
+  id            String   @id @default(cuid())
+  patientId     String
+  patient       Patient  @relation(fields: [patientId], references: [id])
+  totalAmount   Int
+  currency      String   @default("XAF")
+  method        PaymentMethod
+  paid          Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+model StockItem {
+  id            String   @id @default(cuid())
+  name          String
+  sku           String   @unique
+  quantity      Int      @default(0)
+  threshold     Int      @default(10)
+  unitPrice     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  senderId   String
+  receiverId String
+  content    String
+  createdAt  DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+}
+
+model PatientFile {
+  id         String   @id @default(cuid())
+  patientId  String
+  patient    Patient  @relation(fields: [patientId], references: [id])
+  path       String   // supabase storage path
+  type       String
+  createdAt  DateTime @default(now())
+}
+
+model Schedule {
+  id        String   @id @default(cuid())
+  staffId   String
+  staff     StaffProfile @relation(fields: [staffId], references: [id])
+  start     DateTime
+  end       DateTime
+  type      String // work, leave
+}
