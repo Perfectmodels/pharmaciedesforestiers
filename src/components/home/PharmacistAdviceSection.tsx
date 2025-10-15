@@ -26,9 +26,9 @@ const PharmacistAdviceSection = () => {
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl font-bold mb-4 text-green-800">Besoin d'un conseil de pharmacien ?</h2>
+            <h2 className="text-3xl font-bold mb-4 text-green-800">Besoin d'un conseil médical ?</h2>
             <p className="text-gray-700 mb-6">
-              Nos pharmaciens experts de la Pharmacie des Forestiers sont disponibles pour répondre à toutes vos questions sur vos médicaments, symptômes ou préoccupations de santé.
+              Nos professionnels de santé sont disponibles pour répondre à vos questions sur vos symptômes, traitements ou préoccupations de santé.
             </p>
             <Button asChild size="lg" className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 shadow-md">
               <Link to="/advice" className="flex items-center gap-2">

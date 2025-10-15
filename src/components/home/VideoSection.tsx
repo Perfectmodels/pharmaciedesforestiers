@@ -23,7 +23,7 @@ interface PharmacistVideo {
 const VideoSection = () => {
   const [activeVideo, setActiveVideo] = useState<number | null>(null);
 
-  // Vidéos des pharmaciens
+  // Présentations de la clinique
   const pharmacistVideos: PharmacistVideo[] = [
     {
       id: 1,

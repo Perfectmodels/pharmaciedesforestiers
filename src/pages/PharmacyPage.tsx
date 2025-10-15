@@ -64,7 +64,7 @@ const PharmacyPage = () => {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
               >
-                Espace Pharmacie
+                Espace Soins
               </motion.h1>
               <motion.p 
                 className="text-gray-700 mt-4 text-lg"
@@ -72,8 +72,7 @@ const PharmacyPage = () => {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6 }}
               >
-                Tous vos médicaments et produits de santé à la Pharmacie des Forestiers. 
-                Notre équipe de pharmaciens qualifiés est à votre disposition pour vous conseiller.
+                Prise en charge médicale, examens et suivi par nos équipes pluridisciplinaires.
               </motion.p>
               <motion.div 
                 className="mt-6 flex gap-4"

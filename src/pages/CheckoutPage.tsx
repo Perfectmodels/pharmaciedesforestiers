@@ -259,7 +259,7 @@ const CheckoutPage = () => {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Nom du bénéficiaire:</span>
-                    <span className="font-semibold">Pharmacie des Forestiers</span>
+                    <span className="font-semibold">Clinique des Anges</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Montant à payer:</span>

@@ -16,7 +16,7 @@ const ContactPage = () => {
           transition={{ duration: 0.8 }}
           className="max-w-5xl mx-auto"
         >
-          <h1 className="text-3xl font-bold text-primary mb-8">Contactez-nous</h1>
+          <h1 className="text-3xl font-bold text-primary mb-8">Clinique des Anges — Contact</h1>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             <motion.div 
@@ -32,7 +32,7 @@ const ContactPage = () => {
                   <MapPin className="h-5 w-5 text-primary mt-1 mr-3" />
                   <div>
                     <h3 className="font-medium">Adresse</h3>
-                    <p className="text-gray-600">B.P. 2 Galerie Marchande Mbolo<br />Libreville, Gabon</p>
+                    <p className="text-gray-600">Quartier Ondogo<br />Libreville, Gabon</p>
                   </div>
                 </div>
                 
@@ -40,15 +40,15 @@ const ContactPage = () => {
                   <Phone className="h-5 w-5 text-primary mt-1 mr-3" />
                   <div>
                     <h3 className="font-medium">Téléphone</h3>
-                    <p className="text-gray-600">011 72 23 52</p>
+                    <p className="text-gray-600">+241 06 00 00 00</p>
                   </div>
                 </div>
                 
                 <div className="flex items-start">
                   <Phone className="h-5 w-5 text-primary mt-1 mr-3" />
                   <div>
-                    <h3 className="font-medium">WhatsApp</h3>
-                    <p className="text-gray-600">065 66 71 71 / 065 99 59 93</p>
+                    <h3 className="font-medium">Email</h3>
+                    <p className="text-gray-600">contact@cliniquedesanges.ga</p>
                   </div>
                 </div>
               </div>

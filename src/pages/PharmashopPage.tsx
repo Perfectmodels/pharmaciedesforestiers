@@ -28,20 +28,13 @@ const PharmashopPage = () => {
     <Layout>
       <div className="relative">
         <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
-          <div className="relative w-full h-full pt-[56.25%]">
-            <iframe 
-              src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2FGrandePharmaciedesForestiers%2Fvideos%2F9438898679521292%2F&show_text=false&width=380&t=0" 
-              className="absolute inset-0 w-full h-full"
-              style={{ border: "none", overflow: "hidden" }}
-              scrolling="no" 
-              frameBorder="0" 
-              allowFullScreen={true} 
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              title="Vidéo Pharmacie des Forestiers"
-            />
-          </div>
+          <img 
+            src="https://images.unsplash.com/photo-1580281657523-47eec05d2db4?q=80&w=1600&auto=format&fit=crop" 
+            className="absolute inset-0 w-full h-full object-cover"
+            alt="Clinique des Anges"
+          />
         </div>
-        <div className="absolute inset-0 bg-amber-900/70 backdrop-blur-sm z-10"></div>
+        <div className="absolute inset-0 bg-sky-900/60 backdrop-blur-sm z-10"></div>
         <div className="relative container mx-auto px-4 py-24 z-20">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -56,7 +49,7 @@ const PharmashopPage = () => {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
               >
-                Espace Pharmashop
+                Espace Bien-être
               </motion.h1>
               <motion.p 
                 className="text-gray-700 mt-4 text-lg"
@@ -64,8 +57,7 @@ const PharmashopPage = () => {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6 }}
               >
-                Découvrez notre gamme de produits cosmétiques et de beauté sélectionnés par nos experts.
-                Des soins pour tous les types de peau et tous les besoins.
+                Découvrez nos conseils bien-être et produits de parapharmacie recommandés par nos professionnels de santé.
               </motion.p>
               <motion.div 
                 className="mt-6"

@@ -35,8 +35,8 @@ const AppSidebar = ({ user, handleSignOut }: AppSidebarProps) => {
       <SidebarHeader className="p-4">
         <Link to="/" className="flex items-center gap-2">
           <img
-            src="https://scontent.flbv4-1.fna.fbcdn.net/v/t39.30808-6/333989805_933322024336452_1558849569655182083_n.png?_nc_cat=104&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=GtCiCUwPMIkQ7kNvwGo-GTL&_nc_oc=Admkz39GHP2bRhVM9WTO_v20ZDEH1LZynDMb1ue2Sno-GcQZFa_UzKIUsIzOKLcZ4yQ&_nc_zt=23&_nc_ht=scontent.flbv4-1.fna&_nc_gid=v36Lvucx4ReHqpGQAskHgw&oh=00_AfGn-5nnXYb1rTeKYFy3IzP978a7trVduzw6J50-otzpUQ&oe=67FDE507"
-            alt="Logo"
+            src="/favicon.ico"
+            alt="Clinique des Anges"
             className="h-10 w-10 object-contain rounded-full"
           />
           <span className="text-lg font-semibold">Clinique des Anges</span>
