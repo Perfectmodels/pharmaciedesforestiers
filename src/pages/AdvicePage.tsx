@@ -12,10 +12,10 @@ const AdvicePage = () => {
   return (
     <Layout>
       <PageHeader
-        title="Conseil de Pharmacien - Pharmacie des Forestiers"
-        description="Posez vos questions à nos pharmaciens et recevez des conseils professionnels adaptés à vos besoins."
+        title="Conseil médical — Clinique des Anges"
+        description="Posez vos questions et recevez des conseils professionnels adaptés à vos besoins."
         align="center"
-        bgColor="bg-gradient-to-r from-green-50 to-green-100"
+        bgColor="bg-gradient-to-r from-sky-50 to-sky-100"
         withAnimation={true}
       />
       
