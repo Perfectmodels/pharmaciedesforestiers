@@ -4,6 +4,7 @@ import argon2 from 'argon2';
 import { SignJWT } from 'jose';
 import { env } from '../config/env';
 import { authenticator } from 'otplib';
+import { requireAuth } from '../middleware/auth';
 
 const router = Router();
 
@@ -51,3 +52,14 @@ router.post('/2fa/setup', async (req, res) => {
 });
 
 export default router;
+
+// Current user info
+router.get('/me', requireAuth, async (req, res) => {
+  const userId = (req as any).user?.sub as string | undefined;
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: {
+    id: true, email: true, firstName: true, lastName: true, role: true,
+  }});
+  if (!user) return res.status(404).json({ error: 'Not found' });
+  res.json(user);
+});

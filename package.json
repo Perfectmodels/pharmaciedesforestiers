@@ -9,8 +9,8 @@
   ],
   "scripts": {
     "dev:frontend": "vite",
-    "dev:backend": "pnpm --filter clinique-des-anges-backend dev",
-    "dev": "concurrently -n FRONT,API -c blue,green \"pnpm dev:frontend\" \"pnpm dev:backend\"",
+    "dev:backend": "npm run dev -w apps/backend",
+    "dev": "concurrently -n FRONT,API -c blue,green \"npm run dev:frontend\" \"npm run dev:backend\"",
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
@@ -18,7 +18,7 @@
     "db:up": "docker compose up -d",
     "db:down": "docker compose down -v",
     "db:reset": "docker compose down -v && docker compose up -d",
-    "seed": "pnpm --filter clinique-des-anges-backend seed"
+    "seed": "npm run seed -w apps/backend"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

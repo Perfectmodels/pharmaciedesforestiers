@@ -39,6 +39,10 @@ model User {
   updatedAt     DateTime @updatedAt
   staffProfile  StaffProfile?
   patient       Patient?
+  consultationsAsDoctor Consultation[] @relation("ConsultationsDoctor")
+  appointmentsAsDoctor  Appointment[]  @relation("AppointmentsDoctor")
+  messagesSent          Message[]      @relation("MessagesSent")
+  messagesReceived      Message[]      @relation("MessagesReceived")
 }
 
 model StaffProfile {
@@ -61,6 +65,8 @@ model Patient {
   medicalHistory  String? // encrypted
   consultations   Consultation[]
   files           PatientFile[]
+  appointments    Appointment[]   @relation("AppointmentsPatient")
+  invoices        Invoice[]       @relation("InvoicesPatient")
 }
 
 model Consultation {
@@ -68,7 +74,7 @@ model Consultation {
   patientId     String
   patient       Patient  @relation(fields: [patientId], references: [id])
   doctorId      String
-  doctor        User     @relation(fields: [doctorId], references: [id])
+  doctor        User     @relation("ConsultationsDoctor", fields: [doctorId], references: [id])
   date          DateTime @default(now())
   notes         String?  // encrypted
   prescription  String?  // encrypted
@@ -78,9 +84,9 @@ model Consultation {
 model Appointment {
   id           String   @id @default(cuid())
   patientId    String
-  patient      Patient  @relation(fields: [patientId], references: [id])
+  patient      Patient  @relation("AppointmentsPatient", fields: [patientId], references: [id])
   doctorId     String
-  doctor       User     @relation(fields: [doctorId], references: [id])
+  doctor       User     @relation("AppointmentsDoctor", fields: [doctorId], references: [id])
   start        DateTime
   end          DateTime
   status       String   @default("scheduled")
@@ -90,7 +96,7 @@ model Appointment {
 model Invoice {
   id            String   @id @default(cuid())
   patientId     String
-  patient       Patient  @relation(fields: [patientId], references: [id])
+  patient       Patient  @relation("InvoicesPatient", fields: [patientId], references: [id])
   totalAmount   Int
   currency      String   @default("XAF")
   method        PaymentMethod
@@ -112,7 +118,9 @@ model StockItem {
 model Message {
   id         String   @id @default(cuid())
   senderId   String
+  sender     User     @relation("MessagesSent", fields: [senderId], references: [id])
   receiverId String
+  receiver   User     @relation("MessagesReceived", fields: [receiverId], references: [id])
   content    String
   createdAt  DateTime @default(now())
 }

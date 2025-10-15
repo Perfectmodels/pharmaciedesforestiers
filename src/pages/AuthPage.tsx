@@ -13,6 +13,8 @@ import {
   FormMessage
 } from "@/components/ui/form";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp";
 import { toast } from "@/components/ui/use-toast";
 import { useNavigate } from "react-router-dom";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -20,8 +22,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 const AuthPage = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [otp, setOtp] = useState("");
   const [session, setSession] = useState(null);
   const navigate = useNavigate();
+  const { login } = useAuth();
   
   const form = useForm({
     defaultValues: {
@@ -65,17 +69,8 @@ const AuthPage = () => {
     try {
       if (isLogin) {
         // Login
-        const { error } = await supabase.auth.signInWithPassword({
-          email: values.email,
-          password: values.password
-        });
-        
-        if (error) throw error;
-        
-        toast({
-          title: "Connexion réussie",
-          description: "Vous êtes maintenant connecté."
-        });
+        await login(values.email, values.password, otp || undefined);
+        toast({ title: "Connexion réussie", description: "Vous êtes maintenant connecté." });
         
       } else {
         // Signup
@@ -87,17 +82,7 @@ const AuthPage = () => {
           return;
         }
         
-        const { error } = await supabase.auth.signUp({
-          email: values.email,
-          password: values.password
-        });
-        
-        if (error) throw error;
-        
-        toast({
-          title: "Inscription réussie",
-          description: "Veuillez vérifier votre email pour confirmer votre compte."
-        });
+        toast({ title: "Inscription", description: "L'inscription se fait par l'administration." });
       }
     } catch (error: any) {
       console.error("Erreur d'authentification:", error);
@@ -217,6 +202,25 @@ const AuthPage = () => {
                 />
               )}
               
+              {isLogin && (
+                <div className="space-y-2">
+                  <InputOTP maxLength={6} value={otp} onChange={setOtp}>
+                    <InputOTPGroup>
+                      <InputOTPSlot index={0} />
+                      <InputOTPSlot index={1} />
+                      <InputOTPSlot index={2} />
+                    </InputOTPGroup>
+                    <InputOTPSeparator />
+                    <InputOTPGroup>
+                      <InputOTPSlot index={3} />
+                      <InputOTPSlot index={4} />
+                      <InputOTPSlot index={5} />
+                    </InputOTPGroup>
+                  </InputOTP>
+                  <p className="text-xs text-muted-foreground">Saisissez votre code 2FA si activé.</p>
+                </div>
+              )}
+
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? "Chargement..." : isLogin ? "Se connecter" : "S'inscrire"}
               </Button>

@@ -3,8 +3,14 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
 import Index from "@/pages/Index";
 import AuthPage from "@/pages/AuthPage";
+import DashboardPage from "@/pages/DashboardPage";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 import AdvicePage from "@/pages/AdvicePage";
 import NotFound from "@/pages/NotFound";
+import PatientsPage from "@/pages/PatientsPage";
+import AppointmentsPage from "@/pages/AppointmentsPage";
+import InvoicesPage from "@/pages/InvoicesPage";
+import StocksPage from "@/pages/StocksPage";
 import PharmacyPage from "@/pages/PharmacyPage";
 import PharmashopPage from "@/pages/PharmashopPage";
 import PharmacySearchPage from "@/pages/PharmacySearchPage";
@@ -27,6 +33,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<AuthPage />} />
+          <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
           <Route path="/advice" element={<AdvicePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -39,6 +46,10 @@ function App() {
           <Route path="/pharmashop/category/:categoryId" element={<PharmashopCategoryPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/patients" element={<ProtectedRoute roles={["ADMIN","MEDECIN","INFIRMIER","SECRETAIRE"]}><PatientsPage /></ProtectedRoute>} />
+          <Route path="/appointments" element={<ProtectedRoute roles={["ADMIN","SECRETAIRE","MEDECIN"]}><AppointmentsPage /></ProtectedRoute>} />
+          <Route path="/invoices" element={<ProtectedRoute roles={["ADMIN","SECRETAIRE"]}><InvoicesPage /></ProtectedRoute>} />
+          <Route path="/stocks" element={<ProtectedRoute roles={["ADMIN","PHARMACIEN","INFIRMIER"]}><StocksPage /></ProtectedRoute>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Router>

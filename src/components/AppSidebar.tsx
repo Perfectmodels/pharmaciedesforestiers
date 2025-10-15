@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { User } from "@supabase/supabase-js";
+import type { ApiUser } from "@/lib/api";
 import {
   Home,
   Pill,
@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/sidebar";
 
 interface AppSidebarProps {
-  user: User | null;
+  user: ApiUser | null;
   handleSignOut: () => Promise<void>;
 }
 
@@ -39,7 +39,7 @@ const AppSidebar = ({ user, handleSignOut }: AppSidebarProps) => {
             alt="Logo"
             className="h-10 w-10 object-contain rounded-full"
           />
-          <span className="text-lg font-semibold">Ma Pharmacie</span>
+          <span className="text-lg font-semibold">Clinique des Anges</span>
         </Link>
       </SidebarHeader>
 
@@ -89,6 +89,51 @@ const AppSidebar = ({ user, handleSignOut }: AppSidebarProps) => {
                   <Link to="/advice">
                     <MessageCircle className="w-5 h-5" />
                     <span>Conseil de Pharmacien</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link to="/dashboard">
+                    <Home className="w-5 h-5" />
+                    <span>Dashboard</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link to="/patients">
+                    <UserIcon className="w-5 h-5" />
+                    <span>Patients</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link to="/appointments">
+                    <FileText className="w-5 h-5" />
+                    <span>RDV</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link to="/invoices">
+                    <FileText className="w-5 h-5" />
+                    <span>Facturation</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link to="/stocks">
+                    <Pill className="w-5 h-5" />
+                    <span>Stocks</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
